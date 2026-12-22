@@ -61,6 +61,9 @@ export const props = {
   wrench() { return grp(rot(cyl(.05, .05, .5, '#e23', 0, 0, 0), PI / 2), cyl(.08, .08, .3, '#333', 0, -.18, -.12), rot(cyl(.07, .09, .12, chrome(), 0, 0, .3), PI / 2)); },
   ladder() { const g = grp(); for (const x of [-.3, .3]) g.add(cyl(.045, .045, 4, '#d9a05b', x, 2, 0)); for (let i = 0; i < 10; i++) g.add(rot(cyl(.035, .035, .6, '#c4853f', 0, .25 + i * .4, 0), 0, 0, PI / 2)); return g; },
   santahat() { return grp(rot(torus(.56, .11, '#fff', 0, 0, -.02), PI / 2), lathe([[.55, 0], [.46, .3], [.28, .6], [.02, .85]], '#d3202c', 0, .02, -.04), ball(.15, '#fff', 0, .92, -.05)); },
+  joint() { return grp(rot(cyl(.045, .03, .34, '#fbf7ea', 0, 0, .1), PI / 2), rot(cyl(.03, .03, .1, '#d9a862', 0, 0, -.11), PI / 2), ball(.045, M('#ff6a1c', { emissive: '#ff4a00', emissiveIntensity: 2 }), 0, 0, .28, 1, 1, .7)); },
+  bhand() { const g = grp(cyl(.07, .08, .5, brown, 0, .25, 0), rot(torus(.1, .04, '#fff', 0, .5, 0), PI / 2), ball(.16, '#fff', 0, .66, 0, 1, 1, .6)); for (let i = 0; i < 3; i++) g.add(rot(caps(.05, .12, '#fff', -.1 + i * .1, .86, 0), 0, 0, (1 - i) * .25)); g.add(rot(caps(.05, .1, '#fff', .18, .68, 0), 0, 0, -1)); return g; },
+  snail() { const b = '#e8c35a', g = grp(rot(caps(.12, .6, b, 0, .12, .05), PI / 2), ball(.17, b, 0, .3, .42), ball(.3, '#d9653b', 0, .42, -.08, .7, 1, 1)); for (const k of [-1, 1]) { g.add(rot(torus(.17, .035, '#a8431f', k * .19, .42, -.08), 0, PI / 2), cyl(.02, .02, .25, b, k * .08, .52, .47), ball(.065, '#fff', k * .08, .66, .48), ball(.035, '#111', k * .08, .66, .53)); } return g; },
   lift() { return grp(cyl(.16, .16, 1.4, chrome(), 0, -.7, 0), cyl(.62, .62, .1, '#f2c21a', 0, 0, 0), rot(torus(.6, .05, '#222', 0, .02, 0), PI / 2)); },
   shutter() { const g = grp(); for (let i = 0; i < 16; i++) g.add(box(1.75, .11, .05, '#aeb6c2', 0, -i * .115, 0, .03)); return g; },
 };

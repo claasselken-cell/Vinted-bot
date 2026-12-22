@@ -62,6 +62,7 @@ class Limb { // zwei Segmente mit Gelenk, darf wie Gummi dehnen
   }
 }
 const arcs = new Map();
+let redEye; const redMat = () => redEye ??= new T.MeshStandardMaterial({ roughness: .25, map: canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#ffd3cf'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(214,40,48,.75)'; for (let i = 0; i < 70; i++) { let x = rnd(i) * w, y = rnd(i + .3) * h; g.lineWidth = 1 + rnd(i + .6) * 2; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (rnd(i + k * .17) - .5) * 40; y += (rnd(i + k * .29) - .5) * 40; g.lineTo(x, y); } g.stroke(); } }) });
 const FACES = { neutral: {}, sweet: { mouth: .8, lid: .22, browY: .04 }, happy: { mouth: 1, lid: .12, browY: .06 }, angry: { mouth: -.7, lid: .3, brow: .45, browY: -.05 }, shock: { mouth: -.3, lid: 0, browY: .13, eye: 1.18, open: .55, pupil: .7 }, sus: { mouth: -.25, lid: .48, brow: .2 }, sad: { mouth: -1, lid: .3, brow: -.4, browY: .03 }, evil: { mouth: .9, lid: .42, brow: .42, browY: -.03 }, dead: { mouth: -.1, lid: .5 }, fear: { mouth: -.8, lid: 0, brow: -.4, browY: .1, eye: 1.12, pupil: .6 }, closed: { lid: 1, mouth: .5 } };
 export class Char {
   constructor(o) {
@@ -99,12 +100,13 @@ export class Char {
     this.reset();
   }
   reset() {
-    const o = this.o; this.root.visible = false; this.root.position.set(0, 0, 0); this.root.rotation.set(0, 0, 0); this.root.scale.setScalar(o.scale); this.hip = o.hip; this.body.rotation.set(0, 0, 0); this.body.scale.set(1, 1, 1);
+    const o = this.o; for (const s of ['l', 'r']) this.eye[s].children[0].material = M('#fffdf8', { roughness: .25, bump: 0 }); this.root.visible = false; this.root.position.set(0, 0, 0); this.root.rotation.set(0, 0, 0); this.root.scale.setScalar(o.scale); this.hip = o.hip; this.body.rotation.set(0, 0, 0); this.body.scale.set(1, 1, 1);
     this.headG.rotation.set(0, 0, 0); this.headG.scale.setScalar(o.head); this.hd = { l: [-.6 * o.w - .02, .62, .16], r: [.6 * o.w + .02, .62, .16] }; this.ft = { l: [-.2, .1, 0], r: [.2, .1, 0] }; this.hint = null;
     this.f = { lid: .08, look: [0, 0], brow: 0, browY: 0, mouth: .4, open: 0, eye: 1, pupil: 1 }; this.talk = null; if (this.onReset) this.onReset();
   }
   at(x = 0, z = 0, ry = 0, y = 0) { this.root.visible = true; this.root.position.set(x, y, z); this.root.rotation.y = ry; return this; }
   face(n, more) { Object.assign(this.f, FACES[n], more); return this; }
+  high(t = 0) { for (const s of ['l', 'r']) this.eye[s].children[0].material = redMat(); this.f.lid = .46 + Math.sin(t * 1.3) * .05; this.f.mouth = 1; this.f.pupil = 1.1; this.f.brow = -.15; this.f.browY = .09; return this.head(Math.sin(t * 1.1) * .06, Math.sin(t * .9) * .08, Math.sin(t * 1.5) * .13).lean(0, 0, Math.sin(t * 1.5) * .05); }
   look(x, y) { this.f.look = [x, y]; return this; }
   head(x = 0, y = 0, z = 0) { this.headG.rotation.set(x, y, z); return this; }
   lean(x = 0, y = 0, z = 0) { this.body.rotation.set(x, y, z); return this; }
@@ -146,7 +148,7 @@ export class Stage {
   put(n, x = 0, y = 0, z = 0, ry = 0, s = 1) { if (!this.props[n]) { this.props[n] = this.F.props[n.split('#')[0]](); this.scene.add(this.props[n]); } const p = this.props[n]; p.visible = true; p.position.set(x, y, z); p.rotation.y = ry; p.scale.setScalar(s); if (p.onPut) p.onPut(); return p; }
   hold(ch, n, x, y, z, rx = 0, ry = 0, rz = 0, s = 1) { const p = this.put(n, x, y - ch.o.hip, z, 0, s); ch.body.add(p); p.rotation.set(rx, ry, rz); return p; }
   wear(ch, n, x, y, z, rx = 0, ry = 0, rz = 0, s = 1) { const p = this.put(n, x, y, z, 0, s); ch.headG.add(p); p.rotation.set(rx, ry, rz); return p; }
-  dot(x, y, z, r, c, sx = 1, sy = 1, sz = 1) { let p = this.pool[this.poolN]; if (!p) { p = ball(1, '#fff'); this.pool.push(p); this.scene.add(p); } this.poolN++; p.visible = true; p.material = M(c); p.position.set(x, y, z); p.scale.set(r * sx, r * sy, r * sz); return p; }
+  dot(x, y, z, r, c, sx = 1, sy = 1, sz = 1) { let p = this.pool[this.poolN]; if (!p) { p = ball(1, '#fff'); this.pool.push(p); this.scene.add(p); } this.poolN++; p.visible = true; p.material = M(c); p.castShadow = !p.material.transparent; p.position.set(x, y, z); p.scale.set(r * sx, r * sy, r * sz); return p; }
   puff(x, y, z, s, n = 14, R = 1.4, c = '#efe9df', seed = 0) { if (s < 0 || s > .9) return; for (let i = 0; i < n; i++) { const a = rnd(i + seed) * 6.28, b = rnd(i + seed + .5), e = out(s / .9); this.dot(x + Math.cos(a) * R * e * (.4 + b), y + b * R * .7 * e, z + Math.sin(a) * R * .5 * e, .26 * (1 - s / .9) * (.6 + b), c); } }
   burst(x, y, z, s, n, cols, R = 2, seed = 0, size = .07) { if (s < 0 || s > 1.6) return; for (let i = 0; i < n; i++) { const a = rnd(i + seed) * 6.28, b = rnd(i + seed + .3); this.dot(x + Math.cos(a) * R * s * (.4 + b), y + (1.5 + 2.5 * rnd(i + seed + .7)) * s - 3.2 * s * s, z + Math.sin(a) * R * s * .6, size * (.6 + b), cols[i % cols.length]); } }
   cam(p, t, fov = 32) { this.cp = p; this.ct = t; this.fov = fov; }

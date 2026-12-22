@@ -6,7 +6,7 @@
 ## Profil
 - **Name:** Oma Gerda
 - **Handle (der Reihe nach probieren, Verfügbarkeit nicht geprüft):** `@omagerda.ruft.an` · `@oma.gerda.kommt` · `@gerda.und.bernd`
-- **Bio:** `Du bist zu dünn. 🥔 / Neue Folge alle 2 Tage, 18 Uhr / Bernd sieht alles 🐕`
+- **Bio:** `Lieb. Alt. Bewaffnet mit Kartoffelsalat 🥔 / Folg mir, sonst ruf ich an 📞`
 - **Profilbild:** `videos/profilbild.jpg`
 
 ## Feste Regeln der Serie (nicht ändern, das ist die Marke)
@@ -15,7 +15,7 @@
 3. Bernd (Dackel) arbeitet für Oma. Er kommt in jeder Folge vor.
 4. Wiederkehrend: Handtasche, Rollator mit V8, Klöße, „zu dünn“, Ronny muss sonntags um 18 Uhr anrufen.
 5. Schluss: Drohung + Omas Zettel mit 1/2/3. Die meistgenannte Zahl wird wirklich gedreht.
-6. Keine Drogen, kein Blut, keine echten Personen oder Marken.
+6. Kein Blut, keine echten Personen oder Marken. Drogenwitze nur als Ausnahme (siehe Sonderfolge), nicht als Dauerthema.
 
 ## Die ersten drei Folgen
 Uhrzeit 18:00 ist ein Startwert. Nach zehn Folgen nach den eigenen Follower-Aktivitätszeiten in TikTok Analytics richten.
@@ -26,10 +26,15 @@ Uhrzeit 18:00 ist ein Startwert. Nach zehn Folgen nach den eigenen Follower-Akti
 | 25.12. | `02-ich-bin-satt.mp4` | Sag NIEMALS diese drei Worte 🎄 Markier den, der heute bei Oma isst. #omagerda #weihnachten #oma #klöße #humor | Wie viele Klöße schafft ihr? Oma liest mit. |
 | 27.12. | `03-geblitzt.mp4` | 214 in der 30er-Zone. Auf dem Rollator. 👵💨 #omagerda #blitzer #polizei #oma #humor | Wer hat seine Mutti diese Woche noch nicht angerufen? 80 € bitte. |
 
-## Folgen 4 bis 10
+## Sonderfolge: `04-komplett-high.mp4`
+- **Beschreibung:** Oma dachte, das hilft gegen Rheuma 👵💨 Hat der Dackel bei euch auch Hände? #omagerda #oma #dackel #humor #animation
+- **Angepinnter Kommentar:** Bernd hier. Ja, ich habe Hände. Keine weiteren Fragen.
+- **Risiko:** TikTok kann Videos mit sichtbarem Joint einschränken oder löschen. Nicht als allererstes Video posten.
+
+## Weitere Folgen
 | # | Titel | Eskalation | Twist |
 |---|---|---|---|
-| 4 (30.12.) | Wenn Oma Gerda Silvester feiert | Verbietet Böller, baut dann „nur eine kleine“ Rakete im Keller | Sie fliegt mit, Mitternacht kommt früher |
+| Silvester (30.12.) | Wenn Oma Gerda Silvester feiert | Verbietet Böller, baut dann „nur eine kleine“ Rakete im Keller | Sie fliegt mit, Mitternacht kommt früher |
 | 5 | Wenn dein Vermieter Oma Gerda kennenlernt | Mieterhöhung, Oma zieht bei IHM ein | Er zahlt jetzt dir Miete |
 | 6 | Wenn Oma Gerda ins Fitnessstudio geht | „Zu dünn“ zu jedem Bodybuilder | Studio ist jetzt ein Kloß-Buffet |
 | 7 | Wenn Oma Gerda dein Handy findet | Liest Chats laut vor, antwortet deiner Ex | Hochzeit am Samstag |
@@ -51,8 +56,8 @@ Folge 5, 6 oder 9 rückt nach vorn, je nachdem, was unter Folge 1 gewinnt (1 Ver
 ## Neue Folge bauen
 ```
 npm install
-python3 src/audio.py ep4                          # Stimmen, Timing, Ton (braucht ElevenLabs-Zugang)
-node src/render.mjs ep4 stills shots build/x.jpg  # Vorschau: ein Bild pro Einstellung
-node src/render.mjs ep4 video videos/04.mp4
+python3 src/audio.py ep5                          # Stimmen, Timing, Ton (braucht ElevenLabs-Zugang)
+node src/render.mjs ep5 stills shots build/x.jpg  # Vorschau: ein Bild pro Einstellung
+node src/render.mjs ep5 video videos/05.mp4
 ```
 Drehbuch und Regie stehen in `src/episodes/`. `|` = Schnitt, `*Wort*` = gelb, `gesprochen=ANZEIGE` = anderer Untertitel.
