@@ -26,9 +26,9 @@ Uhrzeit 18:00 ist ein Startwert. Nach zehn Folgen nach den eigenen Follower-Akti
 | 25.12. | `02-ich-bin-satt.mp4` | Sag NIEMALS diese drei Worte 🎄 Markier den, der heute bei Oma isst. #omagerda #weihnachten #oma #klöße #humor | Wie viele Klöße schafft ihr? Oma liest mit. |
 | 27.12. | `03-geblitzt.mp4` | 214 in der 30er-Zone. Auf dem Rollator. 👵💨 #omagerda #blitzer #polizei #oma #humor | Wer hat seine Mutti diese Woche noch nicht angerufen? 80 € bitte. |
 
-## Sonderfolge: `04-komplett-high.mp4`
-- **Beschreibung:** Oma dachte, das hilft gegen Rheuma 👵💨 Hat der Dackel bei euch auch Hände? #omagerda #oma #dackel #humor #animation
-- **Angepinnter Kommentar:** Bernd hier. Ja, ich habe Hände. Keine weiteren Fragen.
+## Sonderfolge: `04-spiegel.mp4` (Oma ist high und ruft die Polizei)
+- **Beschreibung:** Da steht eine alte Frau in meinem Flur und macht mir ALLES nach 😳👵 Wer ist die Frau im Spiegel: 1, 2 oder 3? #omagerda #oma #polizei #humor #animation
+- **Angepinnter Kommentar:** Erklärt mir bitte einer das Ende?? 😳
 - **Risiko:** TikTok kann Videos mit sichtbarem Joint einschränken oder löschen. Nicht als allererstes Video posten.
 
 ## Weitere Folgen
