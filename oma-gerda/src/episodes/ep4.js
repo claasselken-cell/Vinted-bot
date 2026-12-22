@@ -10,7 +10,7 @@ const chair = (S, G, t) => { S.set('living'); G.at(0, -.35, 0, .12).sit(.78).han
 const pair = (a, b, x, d, t, L, R) => { b.at(x + .42, -.62, -.12).high(t).hand('l', ...L).hand('r', ...R); a.at(x - .92, d, PI - .38).high(t).hand('l', -R[0], R[1], R[2]).hand('r', -L[0], L[1], L[2]); };
 const hall = (S, sx = 1) => { S.set('hall'); const m = S.put('mirror', 0, 0, -.1); m.scale.x = sx; return m; };
 export default {
-  title: ['WENN OMA GERDA', 'HIGH IST UND DIE', 'POLIZEI RUFT'], music: { bpm: 118, root: 45, mode: 'min' },
+  title: ['OMA GERDA IST', 'KOMPLETT HIGH'], music: { bpm: 118, root: 45, mode: 'min' },
   poll: { q: 'WER IST DIE FRAU IM SPIEGEL?', a: ['OMAS ZWILLING', 'ICH BIN AUCH HIGH', 'BERND WEISS ES'] },
   beats: [
     { say: 'Oma Gerda ist komplett *high* | und ruft die *Polizei*.', shots: [
