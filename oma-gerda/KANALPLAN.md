@@ -31,6 +31,12 @@ Uhrzeit 18:00 ist ein Startwert. Nach zehn Folgen nach den eigenen Follower-Akti
 - **Angepinnter Kommentar:** Erklärt mir bitte einer das Ende?? 😳
 - **Risiko:** TikTok kann Videos mit sichtbarem Joint einschränken oder löschen. Nicht als allererstes Video posten.
 
+## Action-Folge: `05-fressflash.mp4` (Oma ist high und hat Fressflash)
+- **Beschreibung:** 90 Minuten Lieferzeit? NICHT MIT OMA GERDA 🍕💨👵 Wo holt sie den Nachtisch: 1, 2 oder 3? #omagerda #oma #pizza #humor #animation
+- **Angepinnter Kommentar:** Ronny hier. Ich kündige.
+- **Risiko:** Joint sichtbar, gleiche Einschränkung wie oben.
+- **Stil „Elan“:** `hype: 1` und `music.hard: 1` in der Folge schalten Kamera-Punches, größere Untertitel und die schnelle Musik ein.
+
 ## Weitere Folgen
 | # | Titel | Eskalation | Twist |
 |---|---|---|---|
@@ -56,8 +62,8 @@ Folge 5, 6 oder 9 rückt nach vorn, je nachdem, was unter Folge 1 gewinnt (1 Ver
 ## Neue Folge bauen
 ```
 npm install
-python3 src/audio.py ep5                          # Stimmen, Timing, Ton (braucht ElevenLabs-Zugang)
-node src/render.mjs ep5 stills shots build/x.jpg  # Vorschau: ein Bild pro Einstellung
-node src/render.mjs ep5 video videos/05.mp4
+python3 src/audio.py ep6                          # Stimmen, Timing, Ton (braucht ElevenLabs-Zugang)
+node src/render.mjs ep6 stills shots build/x.jpg  # Vorschau: ein Bild pro Einstellung
+node src/render.mjs ep6 video videos/06.mp4
 ```
 Drehbuch und Regie stehen in `src/episodes/`. `|` = Schnitt, `*Wort*` = gelb, `gesprochen=ANZEIGE` = anderer Untertitel.

@@ -5,6 +5,10 @@ import numpy as np
 SR = 44100; ep = sys.argv[1]; ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B = f'{ROOT}/build/{ep}'; os.makedirs(B, exist_ok=True); os.makedirs(f'{ROOT}/voices', exist_ok=True)
 E = json.loads(subprocess.check_output(['node', f'{ROOT}/src/export.mjs', ep]))
 VO = {None: ('zZZPNceEF6a9KoRZnAWw', 1.16), 'gerda': ('nztoarMvjgs3c0c5DINJ', 1.1), 'ronny': ('5Axpbpycg8qWQ7LexavI', 1.1), 'finn': ('K5ZVtkkBnuPY6YqXs70E', 1.0), 'cop': ('ruSJRhA64v8HAqiqKXVw', 1.12), 'santa': ('5KvpaGteYkNayiswuX2h', 1.1)}
+V = E.get('voice') or {}
+for k, sp in (V.get('speed') or {}).items(): VO[None if k == 'N' else k] = (VO[None if k == 'N' else k][0], sp)
+if V.get('id'): VO[None] = (V['id'], VO[None][1])
+NT = V.get('tag', '[energetic]')
 def parse(say):
     out, shot = [], 0
     for tok in say.split():
@@ -14,7 +18,7 @@ def parse(say):
         out.append(dict(sp=spoken, cap=re.sub(r'[.,!:]+$', '', cap).upper(), hot=hot, shot=shot, end=bool(re.search(r'[.!?:,]$', tok))))
     return out
 def tts(b):
-    vid, sp = VO[b.get('who')]; words = parse(b['say']); txt = ' '.join(w['sp'] for w in words); full = (b.get('tag') or ('[energetic]' if not b.get('who') else '')) + ' ' + txt
+    vid, sp = VO[b.get('who')]; words = parse(b['say']); txt = ' '.join(w['sp'] for w in words); full = (b.get('tag') or (NT if not b.get('who') else '')) + ' ' + txt
     key = hashlib.md5((vid + full).encode()).hexdigest()[:12]; f = f'{ROOT}/voices/{key}.json'
     if not os.path.exists(f):
         body = json.dumps(dict(text=full.strip(), model_id='eleven_v3', language_code='de', voice_settings=dict(stability=.5, similarity_boost=.8))).encode()
@@ -35,7 +39,7 @@ def tts(b):
     lead = x[int(max(0, W[0][0] - .05) * SR) // 1:][:0]
     for i in range(n):
         q = 0 if loud[i] else q + 1
-        if q > 13: keep[i] = False
+        if q > (6 if V else 13): keep[i] = False
     keep[: max(0, int(W[0][0] * 100) - 6)] = False  # alles vor dem ersten Wort (Atmer/Tag-Reste)
     cum = np.concatenate([[0], np.cumsum(keep)]) * H / SR; x = x[:n * H].reshape(n, H)[keep].ravel()
     mp = lambda t: float(cum[min(n, int(t * 100))]) / sp
@@ -58,7 +62,7 @@ for bi, (b, (x, ws, tm)) in enumerate(zip(E['beats'], R)):
         cw.append(dict(t=w['cap'], a=t0 + a, z=t0 + z, hot=w['hot'])); i += 1
     for j, w in enumerate(cw): w['z'] = cw[j + 1]['a'] if j + 1 < len(cw) else t0 + L + .12
     words += cw; H = SR // 30; m = len(x) // H; env = np.sqrt((x[:m * H].reshape(m, H) ** 2).mean(1)); env = np.clip(env / .24, 0, 1) ** .8
-    lines.append(dict(t=t0, who=b.get('who'), env=[round(float(v), 2) for v in env])); voice.append((t0, x)); t = t0 + L + .07 + (b.get('gap') or 0) + (b.get('tail') or 0)
+    lines.append(dict(t=t0, who=b.get('who'), env=[round(float(v), 2) for v in env])); voice.append((t0, x)); t = t0 + L + (.02 if V else .07) + (b.get('gap') or 0) + (b.get('tail') or 0)
 dur = round(t, 3); N = int(dur * SR) + 1
 # ---------- Geraeusche (alles selbst synthetisiert) ----------
 rg = np.random.default_rng(7); T = lambda d: np.arange(int(d * SR)) / SR; sin = lambda f, tt: np.sin(2 * np.pi * f * tt); noise = lambda d: rg.standard_normal(int(d * SR))
@@ -123,11 +127,17 @@ for q in range(int(dur / beat) + 1):
     for h in (0, 1):
         n = mel[bar][b4 * 2 + h]
         if n is not None: add(a + h * beat / 2, mar[r + 12 + n], .5)
+if m.get('hard'):  # Hype-Schicht: treibender Saegezahn-Bass, Kick auf jeder Viertel, Riser
+    t8 = T(beat / 4 * .9); saw = {n: lp(((hz(n) * t8) % 1 * 2 - 1) + ((hz(n) * 1.007 * t8) % 1 * 2 - 1), 1100) * np.exp(-t8 * 7) for n in range(28, 64)}; tk2 = T(.2); k2 = np.tanh(sweep(190, 42, tk2) * np.exp(-tk2 * 13) * 3)
+    for q in range(int(dur / beat) + 1):
+        a = q * beat; ro, _ = prog[(q // 4) % 4]; n = r - 12 + ro; n = n if n < 52 else n - 12; add(a, k2, 1.0)
+        for h in range(4): add(a + h * beat / 4, saw[n + (12 if h == 2 else 0)], .55); add(a + h * beat / 4, hat, .35)
+        if q % 2: add(a, clap, .8)
 gate = np.ones_like(mus)
 for s in shots:
     if s['mute']: gate[int(s['t'] * SR):int(s['end'] * SR)] = .0
 k = int(.03 * SR); gate = np.convolve(gate, np.ones(k) / k, 'same'); W_ = int(.12 * SR); act = np.convolve(np.abs(vb), np.ones(W_) / W_, 'same'); duck = 1 - .55 * np.clip(act / .06, 0, 1)
-mix = (vb * 1.0 + mix + mus * gate * duck * .17)[:N]; mix = np.tanh(mix * 1.15) / 1.15
+mix = (vb * 1.0 + mix + mus * gate * duck * m.get('vol', .17))[:N]; mix = np.tanh(mix * 1.15) / 1.15
 raw = f'{B}/raw.wav'
 with wave.open(raw, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32000).astype(np.int16).tobytes())
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', '44100', '-ac', '2', f'{B}/mix.wav'], check=True)
