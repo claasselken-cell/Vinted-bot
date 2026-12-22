@@ -1,0 +1,1 @@
+export default { title: [], poll: { q: '', a: [] }, beats: [{ shots: [{ fn({ S, gerda: G }) { S.set('living'); G.at(0, .2).face('evil').head(.04, 0, .06).hands(.42, 1.2, .5); S.hold(G, 'bag', 0, .72, .6); S.cam([0, 1.95, 6.6], [0, 1.72, 0]); } }] }] };
